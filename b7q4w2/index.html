@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>why mad? be happy instead</title>
+<style>
+  :root {
+    --blue-deep: #2b3a9a;
+    --blue-mid: #4a5bc4;
+    --blue-light: #6b7fe0;
+    --white: #ffffff;
+    --ink: #1d2357;
+    --accent: #e63b3b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", "Comic Sans MS", system-ui, sans-serif;
+    color: var(--white);
+    background:
+      repeating-conic-gradient(from 45deg at 50% 50%, rgba(255,255,255,0.07) 0 25%, transparent 0 50%)
+      0 0 / 240px 240px,
+      linear-gradient(180deg, var(--blue-mid), var(--blue-deep));
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 20px 16px;
+  }
+
+  header h1 {
+    font-size: clamp(2.2rem, 7vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 4px 4px 0 var(--ink);
+    animation: bob 3s ease-in-out infinite;
+  }
+
+  header p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    opacity: 0.85;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  .poster {
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 6px solid var(--white);
+    box-shadow: 10px 10px 0 var(--ink);
+    animation: wobble 4s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  .poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .card {
+    margin: 48px auto 0;
+    max-width: 560px;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 28px 30px;
+    box-shadow: 8px 8px 0 var(--ink);
+    text-align: center;
+  }
+
+  .card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .quote-box {
+    margin: 20px 0;
+    min-height: 3.2em;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--blue-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  button {
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    background: var(--accent);
+    color: var(--white);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 12px 28px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+
+  footer {
+    text-align: center;
+    padding: 0 20px 40px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .pop { animation: pop 0.35s ease; }
+
+  @media (max-width: 520px) {
+    .card { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>why mad?</h1>
+  <p>be happy instead.</p>
+</header>
+
+<main>
+  <div class="poster">
+    <img src="poster.png" alt="A person in a blue hoodie and a red Spider-Man mask, taking a mirror selfie with a peace sign, one leg kicked up behind them. Text reads: why mad, be happy instead.">
+  </div>
+
+  <section class="card">
+    <h2>Choose the happy one</h2>
+    <p>
+      Life is full of small annoyances, and it is easy to let them pile up.
+      But you get to decide how much room they take up. A bad moment is just
+      a moment. Shake it off, put on something comfy, strike a silly pose,
+      and let a little joy win the day.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Need a little boost?</h2>
+    <div class="quote-box" id="quote" aria-live="polite">Click below for a dose of good vibes.</div>
+    <button id="quoteBtn" type="button">Give me a happy thought</button>
+  </section>
+</main>
+
+<footer>made with a little bit of spider energy</footer>
+
+<script>
+  const quotes = [
+    "Mad is optional. Happy is free.",
+    "Your mood is allowed to be a little silly.",
+    "Peace sign energy only from here on out.",
+    "Frowning burns more energy than smiling. Probably.",
+    "Today is a good day to be a little bit of a goofball.",
+    "Say it with me: be happy instead.",
+    "Hoodie up, phone out, vibes immaculate.",
+    "You are one good pose away from a better day.",
+    "Be the friendly neighborhood happy person.",
+    "Let the grumpy feelings go, they are not paying rent."
+  ];
+
+  let lastIndex = -1;
+  const quoteEl = document.getElementById("quote");
+  const btn = document.getElementById("quoteBtn");
+
+  btn.addEventListener("click", () => {
+    let i;
+    do {
+      i = Math.floor(Math.random() * quotes.length);
+    } while (i === lastIndex && quotes.length > 1);
+    lastIndex = i;
+    quoteEl.textContent = quotes[i];
+    quoteEl.classList.remove("pop");
+    void quoteEl.offsetWidth;
+    quoteEl.classList.add("pop");
+  });
+</script>
+
+</body>
+</html>
