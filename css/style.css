@@ -258,18 +258,6 @@ footer a {
 
 footer a:hover { color: var(--accent-soft); }
 
-/* ===== Reveal on scroll ===== */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* ===== Accessibility: respect reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -277,7 +265,6 @@ footer a:hover { color: var(--accent-soft); }
     animation: none !important;
     scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
 }
 
 /* ===== Small screens ===== */

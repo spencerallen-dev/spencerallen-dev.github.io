@@ -5,24 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch('/.netlify/functions/log-ip', { cache: 'no-store' }).catch(() => {});
 });
 
-// 2) Reveal sections as they scroll into view
-document.addEventListener('DOMContentLoaded', () => {
-  const items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(el => el.classList.add('visible'));
-    return;
-  }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  items.forEach(el => io.observe(el));
-});
-
 // 3) Subtle blue particle background (fewer dots, no heavy glow, paused when hidden)
 (() => {
   const canvas = document.getElementById('bg');
