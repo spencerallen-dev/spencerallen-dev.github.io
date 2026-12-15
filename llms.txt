@@ -1,18 +1,17 @@
 # Spencer Allen
 
-> Personal website, blog, and developer portfolio for Spencer Allen.
+> Personal homepage, projects and blog for Spencer Allen.
 
-Student, developer, and tech enthusiast based in Brisbane, Australia. 
+Student, developer and gamer based in Brisbane, Australia.
 
 ## Main Pages
 
-- [Home](https://spencerallen.me/): Spencer Allen's portfolio landing page.
-- [About](https://spencerallen.me/about/): Personal background, bio, and interests.
-- [Tech](https://spencerallen.me/tech/): Technology projects, coding, and web applications.
-- [Games](https://spencerallen.me/games/): Interactive web games and gaming projects.
-- [Blog](https://spencerallen.me/blog/): Articles, blog posts, and tech write-ups.
-- [Hosting](https://spencerallen.me/hosting/): Home server game hosting capabilities, specs, and supported dedicated servers.
+- [Home](https://spencerallen.me/): Introduction and links.
+- [About](https://spencerallen.me/about/): Background, interests and education.
+- [Tech](https://spencerallen.me/tech/): Overview of technical areas (Discord bots, Minecraft mods, AI tools, websites).
+- [Projects](https://spencerallen.me/projects/): Selected projects.
+- [Blog](https://spencerallen.me/blog/): Posts and updates.
 
-## Social & Links
+## Social
 
-- [GitHub](https://github.com/spencerallen-dev): Open source code and GitHub profile.
+- [GitHub](https://github.com/spencerallen-dev): Open source code and profile.

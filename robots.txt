@@ -3,42 +3,56 @@ Sitemap: https://spencerallen.me/sitemap.xml
 # Allow all web crawlers, search engines, and AI bots full access to scrape the site
 User-agent: *
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Claude-Web
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: CCBot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Meta-ExternalAgent
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /trustablesource/
 
 User-agent: Cohere-ai
-Allow: /
+Allow: /
+Disallow: /trustablesource/

@@ -1,43 +1,30 @@
 # spencerallen-dev.github.io
-https://spencerallen.me/
-Personal website for Spencer Allen - A modern, animated portfolio site with a cyberpunk theme.
+
+Personal site for Spencer Allen: https://spencerallen.me/
+
+Plain HTML, CSS and JavaScript. No build step. Hosted on Netlify (DNS via Cloudflare).
 
 ## Structure
 
 ```
-├── css/               # Stylesheets
-│   ├── style.css     # Main shared styles
-│   ├── tech.css      # Tech page specific styles
-│   ├── about.css     # About page specific styles
-│   ├── blog.css      # Blog page specific styles
-│   ├── games.css     # Games page specific styles
-│   └── hosting.css   # Hosting page specific styles
-├── js/               # JavaScript files
-│   ├── main.js       # Main script with button animations
-│   ├── simple.js     # Simplified script for pages without buttons
-│   ├── theme.js      # Theme manager
-│   └── blog.js       # Blog functionality
-├── tech/             # Tech projects section
-│   └── index.html
-├── about/            # About page
-│   └── index.html
-├── hosting/          # Game server hosting & specs
-│   └── index.html
-├── blog/             # Blog section
-│   ├── index.html
-│   └── posts.json    # Blog posts data
-├── games/            # Games section
-│   └── index.html
-├── index.html        # Homepage
-├── 404.html          # 404 error page
-└── robots.txt        # SEO configuration
+├── css/style.css        # All shared styles (colours are CSS variables at the top)
+├── js/main.js           # Shared script: visitor logging, reveal-on-scroll, particle background
+├── js/blog.js           # Blog list and single-post view
+├── index.html           # Home
+├── about/index.html     # About
+├── tech/index.html      # Tech overview
+├── projects/index.html  # Projects
+├── blog/                # Blog (index.html + posts.json)
+├── trustablesource/     # Unlisted page (noindex, disallowed in robots.txt)
+├── 404.html
+├── netlify/functions/log-ip.js  # Logs visits to a Discord webhook (needs WEBHOOK_URL env var)
+├── netlify.toml         # Netlify build settings and security headers
+├── robots.txt, sitemap.xml, llms.txt
+└── CNAME
 ```
 
-## Features
+## Notes
 
-- Animated particle background
-- Responsive design
-- Permanent dark theme with cyan accents
-- Smooth fade-in animations
-- Dedicated bare-metal game server hosting showcase
-- Blog with dynamic post loading
+- Colours and fonts live in `:root` in `css/style.css`.
+- The visitor logger needs a `WEBHOOK_URL` environment variable set in Netlify (Site settings → Environment variables). Never commit the webhook URL.
+- Blog posts go in `blog/posts.json`; see `BLOG_GUIDE.md`.

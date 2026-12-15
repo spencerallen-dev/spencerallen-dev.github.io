@@ -1,89 +1,77 @@
-// Fade-in content
-window.addEventListener('load', () => {
-  const main = document.querySelector('.main-content');
-  const buttons = document.querySelectorAll('.buttons a');
-  if (main) main.classList.add('visible');
-  buttons.forEach((btn, i) => setTimeout(() => btn.classList.add('visible'), i * 200));
+// Spencer Allen – shared script (loaded on every page)
+
+// 1) Visitor logging (Netlify function -> Discord webhook). Runs silently.
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/.netlify/functions/log-ip', { cache: 'no-store' }).catch(() => {});
 });
 
-// Particle background - Dense ambient glowing blue dots across the entire screen
-const canvas = document.getElementById('bg');
-if (canvas) {
+// 2) Reveal sections as they scroll into view
+document.addEventListener('DOMContentLoaded', () => {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+});
+
+// 3) Subtle blue particle background (fewer dots, no heavy glow, paused when hidden)
+(() => {
+  const canvas = document.getElementById('bg');
+  if (!canvas) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) { canvas.style.display = 'none'; return; }
+
   const ctx = canvas.getContext('2d');
-  let particles = [];
-  let w, h;
-  let animId = null;
+  let w = 0, h = 0, dots = [], raf = null;
 
   function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-    initParticles();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(70, Math.max(30, Math.floor((w * h) / 22000)));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      r: Math.random() * 1.6 + 0.6,
+      a: Math.random() * 0.5 + 0.2,
+    }));
   }
-  window.addEventListener('resize', resize);
-  window.addEventListener('load', resize);
 
-  class Particle {
-    constructor() {
-      this.reset(true);
-    }
-    reset(initial = false) {
-      this.x = Math.random() * (w || window.innerWidth);
-      this.y = initial ? Math.random() * (h || window.innerHeight) : (Math.random() > 0.5 ? 0 : (h || window.innerHeight));
-      this.vx = (Math.random() - 0.5) * 0.7;
-      this.vy = (Math.random() - 0.5) * 0.7;
-      this.size = Math.random() * 2.4 + 1.0;
-      this.baseAlpha = Math.random() * 0.55 + 0.4;
-      this.alpha = this.baseAlpha;
-      this.pulseSpeed = Math.random() * 0.02 + 0.01;
-      this.pulse = Math.random() * Math.PI * 2;
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      this.pulse += this.pulseSpeed;
-      this.alpha = this.baseAlpha + Math.sin(this.pulse) * 0.25;
-
-      if (this.x < -10) this.x = w + 10;
-      if (this.x > w + 10) this.x = -10;
-      if (this.y < -10) this.y = h + 10;
-      if (this.y > h + 10) this.y = -10;
-    }
-    draw() {
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#60a5fa';
+    for (const d of dots) {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = w; if (d.x > w) d.x = 0;
+      if (d.y < 0) d.y = h; if (d.y > h) d.y = 0;
+      ctx.globalAlpha = d.a;
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 212, 255, ${Math.max(0.15, Math.min(1, this.alpha))})`;
-      ctx.shadowBlur = this.size > 2 ? 8 : 4;
-      ctx.shadowColor = '#00d4ff';
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
       ctx.fill();
     }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
   }
 
-  function initParticles() {
-    particles = [];
-    const count = Math.min(350, Math.max(160, Math.floor(((w || window.innerWidth) * (h || window.innerHeight)) / 4000)));
-    for (let i = 0; i < count; i++) {
-      particles.push(new Particle());
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, w, h);
-    
-    for (let i = 0; i < particles.length; i++) {
-      particles[i].update();
-      particles[i].draw();
-    }
-    
-    animId = requestAnimationFrame(animate);
-  }
+  function start() { if (!raf) raf = requestAnimationFrame(frame); }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
 
   resize();
-  if (animId) cancelAnimationFrame(animId);
-  animate();
-
-  window.addEventListener('pageshow', () => {
-    resize();
-    if (animId) cancelAnimationFrame(animId);
-    animate();
-  });
-}
+  start();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+})();
