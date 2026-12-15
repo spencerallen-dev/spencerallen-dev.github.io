@@ -247,3 +247,9 @@ footer a:hover { color: var(--accent-soft); }
   main { padding: 36px 18px 56px; }
   nav a { padding: 6px 9px; font-size: 0.95rem; }
 }
+
+/* Homepage "gamer" link: dark grey so it stands out from the blue text */
+.gamer-link {
+  color: #4b5563;
+  text-decoration: underline;
+}
